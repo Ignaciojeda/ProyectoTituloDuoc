@@ -23,12 +23,13 @@ server {
     # IMPORTANTE: NO se redefine la cabecera Host. En Azure Container Apps el proxy decide a qué app
     # enviar la petición según el Host; si se pusiera el dominio público, la petición volvería a la web.
     location /api/ {
-        set $upstream_api ${API_UPSTREAM};
+        set $upstream_api https://api.icymoss-aa983815.westus2.azurecontainerapps.io;
         proxy_pass $upstream_api;
+        proxy_ssl_server_name on;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $esquema_cliente;
         proxy_set_header X-Forwarded-Host $host;
-        proxy_read_timeout 120s;      # generar un sinóptico puede tardar
+        proxy_read_timeout 120s;
     }
 
     # Archivos compilados (nombres con hash): caché larga.
