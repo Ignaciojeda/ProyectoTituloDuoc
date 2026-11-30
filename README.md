@@ -10,7 +10,7 @@ Reemplaza la macro de Excel que hasta ahora se usaba para armar los sinópticos 
 - Ignacio Ojeda
 - Gonzalo Gallardo
 - Sebastián Navarro
-- 
+  
 ## Funcionalidades principales
 
 - Generación automática de sinópticos respetando disponibilidad docente, choques de profesor/sala y horas semanales de cada asignatura.
