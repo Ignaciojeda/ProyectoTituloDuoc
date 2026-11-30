@@ -143,7 +143,7 @@ def login_bloqueado(db: Session, email: str, ip: Optional[str]) -> bool:
         ).scalar() or 0
         if fallos_ip >= MAX_FALLOS_POR_IP:
             return True
-    return False
+    return False    
 
 
 CONTRASENAS_COMUNES = {
